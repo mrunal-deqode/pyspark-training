@@ -1,9 +1,9 @@
+import csv
+import json
 import random
 from datetime import datetime, timedelta, timezone
 
 from faker import Faker
-
-import csv
 
 from src.data_generation.config import (
     NUM_CANDIDATES,
@@ -13,6 +13,7 @@ from src.data_generation.config import (
     RANDOM_SEED,
     RAW_DATA_DIR,
 )
+
 
 fake = Faker()
 Faker.seed(RANDOM_SEED)
@@ -332,6 +333,23 @@ def save_datasets(users, profiles, jobs, applications):
         print(f"Generated {filename}: {len(records)} records")
 
 
+def save_applications_json(applications):
+    """Save applications as newline-delimited JSON records."""
+
+    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    file_path = RAW_DATA_DIR / "applications.json"
+
+    with file_path.open("w", encoding="utf-8") as file:
+        for application in applications:
+            json.dump(application, file)
+            file.write("\n")
+
+    print(
+        f"Generated applications.json: {len(applications)} records"
+    )
+
+
 def generate_all_datasets():
     """Generate, validate, and save all recruitment datasets."""
 
@@ -349,6 +367,7 @@ def generate_all_datasets():
     validate_datasets(users, profiles, jobs, applications)
 
     save_datasets(users, profiles, jobs, applications)
+    save_applications_json(applications)
 
     print("\nDataset generation completed successfully.")
 
