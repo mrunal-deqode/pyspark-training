@@ -33,5 +33,12 @@ spark-warehouse/
 metastore_db/
 derby.log
 
+# Generated processed datasets
+data/processed/
+
 # OS files
 .DS_Store
+
+# Generated test outputs
+data/test/write_modes/
+data/test/partition_control/

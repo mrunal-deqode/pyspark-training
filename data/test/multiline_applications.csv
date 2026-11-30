@@ -1,0 +1,4 @@
+id,candidate_id,job_id,status,remarks
+1,101,10,Applied,"Candidate has good communication
+and technical skills"
+2,102,11,Selected,"Strong Python and Spark knowledge"

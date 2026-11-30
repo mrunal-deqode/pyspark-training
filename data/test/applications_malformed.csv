@@ -1,0 +1,6 @@
+id,candidate_id,job_id,years_of_experience,status
+1,101,10,2.5,Applied
+2,102,11,invalid,Rejected
+3,103,12,5.0,Selected
+4,104,13,not_a_number,Shortlisted
+5,105,14,3.5,Applied
