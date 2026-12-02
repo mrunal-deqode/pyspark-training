@@ -42,3 +42,7 @@ data/processed/
 # Generated test outputs
 data/test/write_modes/
 data/test/partition_control/
+
+# Spark Structured Streaming checkpoints
+data/streaming/**/checkpoint/
+data/streaming/checkpoint/

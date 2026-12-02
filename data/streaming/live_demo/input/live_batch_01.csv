@@ -1,0 +1,4 @@
+id,candidate_id,job_id,years_of_experience,status,is_active,created_at
+93001,1301,1,4.0,Applied,true,2026-12-02 13:10:00
+93002,1302,1,6.0,Shortlisted,true,2026-12-02 13:10:10
+93003,1303,2,3.0,Applied,true,2026-12-02 13:10:20
