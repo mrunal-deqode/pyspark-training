@@ -181,6 +181,7 @@ Detailed module documentation and experiment results are available in `docs/`:
 - `module-10-audit-2-cleaning-enrichment.md`
 - `module-10-audit-3-business-aggregations.md`
 - `module-10-audit-4-performance-analysis.md`
+- `module-10-audit-5-final-delivery.md`
 
 ## Reproducibility
 
@@ -192,6 +193,8 @@ For a clean-clone validation:
 4. Generate datasets using `python -m src.data_generation.generator`.
 5. Run the Module 10 `spark-submit` command.
 6. Verify that all three outputs pass read-back validation.
+
+This clean-clone workflow has been executed successfully, including fresh dataset generation, dependency installation, and the complete Module 10 pipeline.
 
 Generated processed data and temporary outputs should not be committed to Git.
 
