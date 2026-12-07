@@ -5,6 +5,12 @@ from pyspark.sql.window import Window
 from src.spark_processing.session import create_spark_session
 from src.spark_processing.data_loader import load_recruitment_data
 
+from src.data_generation.config import RAW_DATA_DIR
+from src.spark_processing.module10_quality_gate import (
+    validate_input_files,
+    validate_dataframe_quality,
+)
+
 
 def clean_string_columns(df):
     """Trim whitespace while preserving existing capitalization."""
@@ -35,11 +41,25 @@ def validate_join(df, expected_count, expected_distinct_ids, stage):
         raise ValueError(f"{stage}: application IDs were lost or multiplied")
 
 
-def build_enriched_applications(spark):
+def build_enriched_applications(spark, raw_data_dir=None):
 
+    input_dir = RAW_DATA_DIR if raw_data_dir is None else raw_data_dir
+
+    # 1. Validate input files before Spark ingestion.
+    validate_input_files(input_dir)
+
+    # 2. Load datasets using explicit schemas.
     users_df, profiles_df, jobs_df, applications_df = (
-        load_recruitment_data(spark)
+        load_recruitment_data(spark, input_dir)
     )
+
+    # 3. Validate loaded DataFrames before transformations.
+    validate_dataframe_quality({
+        "users": users_df,
+        "candidate_profiles": profiles_df,
+        "jobs": jobs_df,
+        "applications": applications_df,
+    })
 
     # 1. Clean string fields without changing capitalization.
     applications_df = clean_string_columns(applications_df)
